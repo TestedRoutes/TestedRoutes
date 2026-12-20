@@ -1,4 +1,4 @@
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
@@ -9,7 +9,9 @@ const nextConfig = {
   productionBrowserSourceMaps: true,
   // react-leaflet@4 trips "Map container is already initialized" under React 18
   // Strict Mode's double-mount in dev. Strict Mode has no effect on production
-  // builds, so this only changes dev behaviour.
+  // builds, so this only changes dev behaviour. Kept through the move to
+  // react-leaflet@5 / React 19 (2026-12) without re-testing whether v5 still
+  // needs it — turning it back on is a separate, dev-only experiment.
   reactStrictMode: false,
   // Keep the database layer out of webpack's server bundles. Bundling
   // drizzle-orm produced a fragile vendor-chunks/drizzle-orm.js in the dev
@@ -18,6 +20,12 @@ const nextConfig = {
   // these from node_modules directly, in dev and in production alike.
   serverExternalPackages: ["drizzle-orm", "@neondatabase/serverless"],
   images: {
+    // Next 16 only accepts quality 75 unless told otherwise, and silently
+    // rounds any other `quality` prop to the nearest allowed value (and a
+    // direct /_next/image request with an unlisted q= gets a 400). The home
+    // hero (HomeHero.jsx) asks for 80, so 80 is listed to keep it rendering
+    // exactly as it did under Next 15.
+    qualities: [75, 80],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
     ],
