@@ -11,7 +11,7 @@
 import { createClient } from "next-sanity";
 import { readFileSync } from "node:fs";
 
-const PDF = String.raw`C:\Users\pauli\Desktop\TestedRoutes - Website\content\countries\switzerland\guides\trift-bridge-from-zurich\final\TestedRoutes-Triftbrucke-Day-Trip.pdf`;
+const PDF = String.raw`C:\Users\pauli\Desktop\TestedRoutes\TestedRoutes - Website\content\countries\switzerland\guides\trift-bridge-from-zurich\final\TestedRoutes-Triftbrucke-Day-Trip.pdf`;
 const SLUG = "triftbrucke-from-zurich";
 
 const client = createClient({
