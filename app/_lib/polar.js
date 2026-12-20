@@ -32,8 +32,16 @@ export const POLAR_SERVER =
  * do so before the version named here is removed. Note the webhook payload
  * version is not controlled by this header — it is a property of the
  * endpoint in the Polar dashboard — so check that separately when you bump.
+ *
+ * Bumped 2026-04 → 2026-10 on 2026-12-20, ahead of the 2027-01-11 release
+ * that makes 2026-04 return 404. Polar's migration note listed no changes
+ * for this integration beyond the header (the two breaking items — no
+ * `secret` when creating webhook endpoints via the API, new license-key
+ * member fields — touch nothing here). 2026-10 keeps serving pinned
+ * requests through the January release; 2027-01 adds a required product
+ * list on Checkout Sessions, which `/api/checkout` already sends.
  */
-export const POLAR_API_VERSION = "2026-04";
+export const POLAR_API_VERSION = "2026-10";
 
 /**
  * Build a Polar client whose every request carries the version pin. Used

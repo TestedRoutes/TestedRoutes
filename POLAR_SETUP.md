@@ -20,15 +20,16 @@ dashboard: https://polar.sh/dashboard/testedroutes
   the future subscription launch.
 - `package.json` — removed `@polar-sh/nextjs` (SDK-direct everywhere now).
 
-## API version pin (2026-09-11)
+## API version pin (2026-09-11, bumped 2026-12-20)
 
-Every request is pinned to `Polar-Version: 2026-04` via `createPolarClient`
+Every request is pinned to `Polar-Version: 2026-10` via `createPolarClient`
 in `app/_lib/polar.js` (the API routes and `sync-polar-products.mjs` share
-it). Polar rolls the default version quarterly — first on 2026-10-01 — and
-removes 2026-04 at the January 2027 release, so migrate to 2026-10 before
-then by bumping `POLAR_API_VERSION` and re-testing checkout, webhooks and
+it). Polar rolls the default version quarterly; 2026-04 was removed at the
+2027-01-11 release, which is why the pin moved to 2026-10 on 2026-12-20. To
+migrate again, bump `POLAR_API_VERSION` and re-test checkout, webhooks and
 the sync script. The webhook payload version is set on the endpoint in the
-Polar dashboard, not by this header.
+Polar dashboard (Settings → Webhooks → endpoint → API version), not by this
+header — it must be moved to 2026-10 by hand as well.
 
 ## Env keys (names only — values live in `.env.local` and Vercel)
 
