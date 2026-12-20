@@ -16,6 +16,17 @@ Sentry.init({
 
   // GDPR: do not send IPs, headers, or cookies. Consistent with PostHog ip=0 setting.
   sendDefaultPii: false,
+
+  // Errors thrown by scripts the visitor's app injects into the page, not by
+  // ours. The Facebook/Instagram in-app browser on Android injects
+  // `app://navigation_performance_logger_android`, whose postMessage bridge
+  // throws "Java object is gone" when the webview tears down (Sentry
+  // JAVASCRIPT-NEXTJS-Q, 2026-12-17: every frame in that file, nothing of
+  // ours on the stack). We cannot fix it and it would otherwise page us on
+  // every social-traffic spike, so drop frames from app:// sources outright
+  // and the bridge's message as a belt-and-braces match.
+  denyUrls: [/^app:\/\//],
+  ignoreErrors: [/Java object is gone/],
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

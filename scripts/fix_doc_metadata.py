@@ -123,8 +123,8 @@ REPO = Path(__file__).resolve().parent.parent
 # template that new guides are cloned from.
 ROOTS = [
     REPO / "content" / "countries",
-    Path(r"C:\Users\pauli\Desktop\TR - Guides"),
-    Path(r"C:\Users\pauli\Desktop\TR - Documents\4. Guides"),
+    Path(r"C:\Users\pauli\Desktop\TestedRoutes\TR - Guides"),
+    Path(r"C:\Users\pauli\Desktop\TestedRoutes\TR - Documents\4. Guides"),
 ]
 
 BACKUP = REPO / "scripts" / "doc-metadata-backup.json"
