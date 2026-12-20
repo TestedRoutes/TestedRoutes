@@ -1,0 +1,252 @@
+# =============================================================================
+# weekend_hike_v1.mapping.yaml
+#
+# Maps shapes in `Guide Weekend Hike - Template_v1.pptx` to meta.yaml fields.
+# Consumed by build_slides.py. The template file itself is NOT modified -
+# the script reads it, replaces text/images by shape name, and writes
+# a new .pptx to <guide>/generated/slides.pptx.
+#
+# Notation:
+#   {path.to.field}             - look up dotted path in meta.yaml
+#   {path[N].field}             - list index access
+#   {field|upper}               - filter (upper, lower, title)
+#   "literal"                   - fixed string (still wins over template text)
+#
+# Conventions:
+#   - Shapes NOT listed here keep their current text. So static labels
+#     ("AT A GLANCE", "DAY ONE", etc.) need no mapping; just leave them
+#     in the template.
+#   - text_bindings can use multi-line YAML; \n in the resolved string
+#     creates new paragraphs in the text frame.
+#   - image_bindings paths are relative to <guide>/generated/.
+#   - skip: true on a slide leaves every shape on it untouched.
+# =============================================================================
+
+template_path: "Guide Weekend Hike - Template_v1.pptx"
+output_name: "slides.pptx"
+
+# --- Applied to every slide ---
+globals:
+  text_bindings:
+    tb5002: "{title|upper}  ·  {subtitle|upper}"
+
+# --- Per-slide ---
+slides:
+  # ---------------------------------------------------------------------------
+  - index: 1
+    role: cover
+    text_bindings:
+      tb4006: "{title|upper}."
+      tb4008: "{distance_km} KILOMETRES\nOn Foot, End to End"
+      tb4009: "{cover.subtitle}"
+      tb4014: "{days[0].pitch_short}"
+      tb4016: "{days[1].pitch_short}"
+      tb4018: "{stay.pitch_short}"
+    image_bindings:
+      "Picture 1": "cover-hero.jpg"
+
+  # ---------------------------------------------------------------------------
+  - index: 2
+    role: route_snapshot
+    text_bindings:
+      tb8101: "ROUTE SNAPSHOT"
+      tb8102: "{route_snapshot.summary}"
+      tb5025: "{route_snapshot.why_this_trip}"
+      tb5029: "{distance_km} km    /    {distance_mi} mi"
+      tb5032: "+{ascent_m} m  /  +{ascent_ft} ft"
+      tb5035: "−{descent_m} m  /  −{descent_ft} ft"
+      tb5038: "{highest_m} m    /    {highest_ft} ft"
+      tb5041: "{days_count}"
+      tb5044: "{walking_total_hours} hours"
+      tb5047: "{difficulty}"
+      tb5050: "{season}"
+    image_bindings:
+      "Picture 49":   "snapshot/main.jpg"
+      "Picture 51":   "snapshot/detail-1.jpg"
+      "Picture 4991": "snapshot/detail-2.jpg"
+      "Picture 4995": "snapshot/strip-1.jpg"
+      "Picture 55":   "snapshot/strip-2.jpg"
+      "Picture 57":   "snapshot/strip-3.jpg"
+      "Picture 59":   "snapshot/strip-4.jpg"
+
+  # ---------------------------------------------------------------------------
+  - index: 3
+    role: day_1
+    text_bindings:
+      tb8101: "DAY 1: {days[0].start|upper} → {days[0].end|upper}"
+      tb8102: "{days[0].lede}\n{days[0].distance_km} km / {days[0].distance_mi} mi · ↑{days[0].ascent_m} m / {days[0].ascent_ft} ft · ↓{days[0].descent_m} m / {days[0].descent_ft} ft · {days[0].walking_hours}"
+      # Hourly column labels (13 rows top-to-bottom)
+      hr_9:  "{days[0].hours[0]}"
+      hr_10: "{days[0].hours[1]}"
+      hr_11: "{days[0].hours[2]}"
+      hr_12: "{days[0].hours[3]}"
+      hr_13: "{days[0].hours[4]}"
+      hr_14: "{days[0].hours[5]}"
+      hr_15: "{days[0].hours[6]}"
+      hr_16: "{days[0].hours[7]}"
+      hr_17: "{days[0].hours[8]}"
+      hr_18: "{days[0].hours[9]}"
+      hr_19: "{days[0].hours[10]}"
+      hr_20: "{days[0].hours[11]}"
+      hr_21: "{days[0].hours[12]}"
+      # 6 event slots, positioned at rows 09, 10, 13, 14, 18, 20
+      ev_09: "{days[0].events[0].title}\n{days[0].events[0].body}"
+      ev_10: "{days[0].events[1].title}\n{days[0].events[1].body}"
+      ev_13: "{days[0].events[2].title}\n{days[0].events[2].body}"
+      ev_14: "{days[0].events[3].title}\n{days[0].events[3].body}"
+      ev_18: "{days[0].events[4].title}\n{days[0].events[4].body}"
+      ev_20: "{days[0].events[5].title}\n{days[0].events[5].body}"
+      co1T: "{days[0].callouts[0].title|upper}"
+      co1B: "{days[0].callouts[0].body}"
+      co2T: "{days[0].callouts[1].title|upper}"
+      co2B: "{days[0].callouts[1].body}"
+    image_bindings:
+      "Picture 65": "day1-hero.jpg"
+
+  # ---------------------------------------------------------------------------
+  - index: 4
+    role: overnight
+    text_bindings:
+      tb8101: "{stay.title|upper}"
+      tb8102: "{stay.subtitle}"
+      intro: "{stay.intro}"
+      secH1:     "{stay.sections[0].title|upper}"
+      secH1Body: "{stay.sections[0].body}"
+      secH2:     "{stay.sections[1].title|upper}"
+      secH2Body: "{stay.sections[1].body}"
+      secH3:     "{stay.sections[2].title|upper}"
+      secH3Body: "{stay.sections[2].body}"
+      secH4:     "{stay.sections[3].title|upper}"
+      secH4Body: "{stay.sections[3].body}"
+      co1T: "{stay.callouts[0].title|upper}"
+      co1B: "{stay.callouts[0].body}"
+      co2T: "{stay.callouts[1].title|upper}"
+      co2B: "{stay.callouts[1].body}"
+    image_bindings:
+      "Picture 22": "overnight-hero.jpg"
+
+  # ---------------------------------------------------------------------------
+  - index: 5
+    role: day_2
+    text_bindings:
+      tb8101: "DAY 2: {days[1].start|upper} → {days[1].end|upper}"
+      tb8102: "{days[1].lede}\n{days[1].distance_km} km / {days[1].distance_mi} mi · ↑{days[1].ascent_m} m / {days[1].ascent_ft} ft · ↓{days[1].descent_m} m / {days[1].descent_ft} ft · {days[1].walking_hours}"
+      hr_9:  "{days[1].hours[0]}"
+      hr_10: "{days[1].hours[1]}"
+      hr_11: "{days[1].hours[2]}"
+      hr_12: "{days[1].hours[3]}"
+      hr_13: "{days[1].hours[4]}"
+      hr_14: "{days[1].hours[5]}"
+      hr_15: "{days[1].hours[6]}"
+      hr_16: "{days[1].hours[7]}"
+      hr_17: "{days[1].hours[8]}"
+      hr_18: "{days[1].hours[9]}"
+      hr_19: "{days[1].hours[10]}"
+      hr_20: "{days[1].hours[11]}"
+      hr_21: "{days[1].hours[12]}"
+      ev_09: "{days[1].events[0].title}\n{days[1].events[0].body}"
+      ev_10: "{days[1].events[1].title}\n{days[1].events[1].body}"
+      ev_13: "{days[1].events[2].title}\n{days[1].events[2].body}"
+      ev_14: "{days[1].events[3].title}\n{days[1].events[3].body}"
+      ev_18: "{days[1].events[4].title}\n{days[1].events[4].body}"
+      ev_20: "{days[1].events[5].title}\n{days[1].events[5].body}"
+      co1T: "{days[1].callouts[0].title|upper}"
+      co1B: "{days[1].callouts[0].body}"
+      co2T: "{days[1].callouts[1].title|upper}"
+      co2B: "{days[1].callouts[1].body}"
+    image_bindings:
+      "Picture 63": "day2-hero.jpg"
+
+  # ---------------------------------------------------------------------------
+  - index: 6
+    role: transport
+    text_bindings:
+      tb8101: "GETTING THERE & BACK"
+      tb8102: "{transport.lede}"
+      trainTitle: "BY TRAIN"
+      trainBody: "{transport.by_train}"
+      carTitle: "BY CAR"
+      carBody: "{transport.by_car}"
+      stripLabel: "{transport.strip_train}"
+      stripTimes: "{transport.strip_car}"
+    image_bindings:
+      "Picture 10": "transport-map.jpg"     # user-supplied for now
+
+  # ---------------------------------------------------------------------------
+  - index: 7
+    role: route_maps
+    text_bindings:
+      tb8101: "THE ROUTE"
+      tb8102: "{route.lede}"
+    image_bindings:
+      "Picture 1": "overview-map.png"       # produced by build_overview_map.py
+      "Picture 2": "hike-map.png"           # produced by build_hike_map.py
+      "Picture 3": "route-detail.jpg"       # TODO: elevation profile or third map
+
+  # ---------------------------------------------------------------------------
+  - index: 8
+    role: plan_prepare
+    text_bindings:
+      tb8101: "PLAN & PREPARE"
+      tb8102: "Know before you go."
+      "TextBox 27": "WEATHER PLAN\n{plan.weather}"
+      "TextBox 28": "CASH\n{plan.cash}"
+      "TextBox 29": "OFFLINE MAPS\n{plan.maps}"
+      "TextBox 30": "PACK LUNCHES\n{plan.lunches}"
+      "TextBox 31": "TREKKING POLES\n{plan.poles}"
+      "TextBox 33": "SAFETY\n{plan.safety}"
+      "TextBox 45": "PACK FOR {days_count} DAYS"
+      "TextBox 46": "{pack.on_you}"
+      "TextBox 47": "{pack.in_pockets}"
+      "TextBox 48": "{pack.in_pack}"
+      "TextBox 85": "COST PER PERSON"
+      "TextBox 86": "{cost.lines[0].label}"
+      "TextBox 87": "{cost.lines[0].value}"
+      "TextBox 89": "{cost.lines[1].label}"
+      "TextBox 90": "{cost.lines[1].value}"
+      "TextBox 92": "Total estimate"
+      "TextBox 93": "~ {cost.total}"
+      "TextBox 94": "+ Transportation (not included)"
+
+  # ---------------------------------------------------------------------------
+  - index: 9
+    role: reservations
+    text_bindings:
+      tb8101: "ESSENTIAL RESERVATIONS"
+      tb8102: "All the bookings this trip needs. Scan, sort, move on."
+      "TextBox 60": "{reservations.trip_specific[0].provider}\n{reservations.trip_specific[0].why}\n{reservations.trip_specific[0].when}"
+      "TextBox 61": "{reservations.trip_specific[1].provider}\n{reservations.trip_specific[1].why}\n{reservations.trip_specific[1].when}"
+      "TextBox 62": "{reservations.trip_specific[2].provider}\n{reservations.trip_specific[2].why}\n{reservations.trip_specific[2].when}"
+    image_bindings:
+      "Picture 54": "qr/{reservations.trip_specific[0].alias}.png"
+      "Picture 55": "qr/{reservations.trip_specific[1].alias}.png"
+      "Picture 56": "qr/{reservations.trip_specific[2].alias}.png"
+
+  # ---------------------------------------------------------------------------
+  - index: 10
+    role: bailouts
+    text_bindings:
+      tb8101: "IF THINGS CHANGE"
+      tb8102: "Bailout rules and reroutes. What to do when the plan breaks."
+      "TextBox 13": "{bailouts[0].title|upper}"
+      "TextBox 14": "{bailouts[0].trigger}\n→  {bailouts[0].action}"
+      "TextBox 18": "{bailouts[1].title|upper}"
+      "TextBox 19": "{bailouts[1].trigger}\n→  {bailouts[1].action}"
+      "TextBox 23": "{bailouts[2].title|upper}"
+      "TextBox 24": "{bailouts[2].trigger}\n→  {bailouts[2].action}"
+      "TextBox 28": "{bailouts[3].title|upper}"
+      "TextBox 29": "{bailouts[3].trigger}\n→  {bailouts[3].action}"
+      "TextBox 33": "{bailouts[4].title|upper}"
+      "TextBox 34": "{bailouts[4].trigger}\n→  {bailouts[4].action}"
+      "TextBox 38": "{bailouts[5].title|upper}"
+      "TextBox 39": "{bailouts[5].trigger}\n→  {bailouts[5].action}"
+
+  # ---------------------------------------------------------------------------
+  - index: 11
+    role: difficulty_scale
+    skip: true   # static across all guides — Swiss Alpine Club table
+
+  # ---------------------------------------------------------------------------
+  - index: 12
+    role: legal
+    skip: true   # canonical 5-section block, no per-guide variation

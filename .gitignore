@@ -44,3 +44,11 @@ metadata.generation-debug.txt
 
 # Generated analytics dashboard — rebuilt each morning, never committed.
 analytics/
+
+# scripts/map-tools: map/QR/slide builders moved in from Desktop\map-tools on
+# 2026-09-20. The tile caches (OSM + OpenTopoMap, regrown on demand) and the
+# Natural Earth geojson are data, not source; the 48 MB weekend-hike template
+# deck is a founder deliverable that lives in TR - Documents. Only the scripts
+# and the small mapping/inspection files belong in git.
+scripts/map-tools/data/
+scripts/map-tools/templates/*.pptx
