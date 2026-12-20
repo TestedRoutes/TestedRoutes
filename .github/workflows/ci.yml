@@ -22,9 +22,13 @@ jobs:
       SANITY_API_WRITE_TOKEN: ${{ secrets.SANITY_API_WRITE_TOKEN }}
     steps:
       - uses: actions/checkout@v7
+      # Node 24 ships npm 11, which is what the lockfile is written with
+      # (locally and on Vercel). npm 10 (Node 22) re-resolves the nested
+      # tsx -> esbuild 0.28.2 differently and `npm ci` refuses the lock as
+      # out of sync (2026-12-20, PR #166). Sanity 7 also needs Node >= 22.21.
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
 
