@@ -72,7 +72,15 @@ export async function POST(request) {
   // Purge the cached Sanity payloads themselves, not just the route outputs —
   // every content read is tagged, so this is what makes an edit visible
   // before the 5-minute revalidate window would have expired on its own.
-  revalidateTag(SANITY_CACHE_TAG);
+  //
+  // `{ expire: 0 }` is Next 16's spelling of what the bare one-argument call
+  // did in Next 15: drop the payloads outright, so the next request blocks on
+  // a fresh fetch. The documented default ("max") is stale-while-revalidate —
+  // the first visitor after an edit would still get the old content, which is
+  // the exact delay this webhook exists to remove. `updateTag` would be the
+  // idiomatic choice, but it only works inside Server Actions, not Route
+  // Handlers like this one.
+  revalidateTag(SANITY_CACHE_TAG, { expire: 0 });
 
   touch("/");
   touch("/inspire");

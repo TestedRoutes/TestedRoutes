@@ -139,6 +139,18 @@ mistake.
   finds out. Before writing, compare the previous version against what you
   produced; if it differs, he has been in it, so re-read his file as the new
   base. Scratch and intermediates are exempt. Full rule: guide playbook v13 §0a.
+- **`dev` and `build` pass `--webpack` on purpose** (Next 16, 2026-12). Next 16
+  made Turbopack the default bundler; the site stayed on webpack through the
+  Next 16 / React 19 / Sanity 7 migration so production keeps the bundler it
+  has always shipped with. Two known blockers if you try Turbopack later:
+  it refuses upper-case image extensions (`content/about/*.JPG` imports
+  fail with "Unknown module type"), and the `webpack` block in
+  `withSentryConfig` (Vercel cron monitors, debug-log tree-shaking) is
+  webpack-only. Vercel runs `npm run build`, so the flag reaches production.
+- `package.json` `overrides` lifts `js-yaml` and `smol-toml` under
+  `@vercel/frameworks`, which `@sanity/cli` 8 pulls in with exact pins on
+  versions that carry high-severity advisories. Both are same-major bumps;
+  drop the override once `@sanity/cli` ships a newer `@vercel/frameworks`.
 - Comments explain constraints and the "why", often at paragraph length —
   match that register; don't strip them.
 - Verification in remote sessions: `next build` needs live Sanity env, so
