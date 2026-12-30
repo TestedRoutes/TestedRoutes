@@ -66,9 +66,10 @@ import palmsInTheSandCotonou from "../../../../content/countries/benin/destinati
  *   - Do not reason from the pins. A saved place is research, not evidence.
  *
  * THE FESTIVAL IS LOAD-BEARING. "When is the Benin voodoo festival" is the
- * biggest query this country has. The answer is the 10 January public holiday,
- * plus the expanded Vodun Days festival at Ouidah that has run each January
- * since 2024 (8-10 January in 2026). HE WAS NOT THERE - he came 3-4 February
+ * biggest query this country has. The answer is the SECOND FRIDAY of January
+ * (Loi 2024-32 of 2 Sept 2024, arts 2-3; the Thursday before is a holiday too),
+ * NOT the old fixed 10 January, plus the Vodun Days festival at Ouidah that has
+ * run each January since 2024 (2-9 January in 2027). HE WAS NOT THERE - he came 3-4 February
  * 2024, about three and a half weeks after the first edition. No surface may
  * blur that. Saying plainly that we missed it is more citable than pretending.
  *
@@ -102,10 +103,10 @@ export const metadata = {
 
 const WHEN_TO_GO = [
   ["November to February", "The dry season and the obvious window: hot, bright, and the lagoon and coast road at their easiest. The harmattan blows dust down from the Sahara from December into February, which softens the light and settles on everything. This is also when the country's biggest event falls."],
-  ["Early January, specifically", "The 10 January Vodun holiday, and the expanded Vodun Days festival built around it at Ouidah, which has run every January since 2024 and drew tens of thousands to a town of forty thousand. If you have any flexibility at all, this is the date to plan around – and if crowds are what you are avoiding, it is the date to plan away from. We came three and a half weeks late and missed it entirely."],
+  ["Early January, specifically", "The Vodun holiday on the second Friday of January, and the expanded Vodun Days festival built around it at Ouidah, which has run every January since 2024 and drew tens of thousands to a town of forty thousand. If you have any flexibility at all, this is the date to plan around – and if crowds are what you are avoiding, it is the date to plan away from. We came three and a half weeks late and missed it entirely."],
   ["March to April", "The hottest stretch of the year on the coast, and the run-up to the rains. Humid, heavy, and the least comfortable time to be walking around Cotonou."],
   ["May to October", "The wet half, in two parts: the main rains from roughly May into July, a drier gap in August, and a shorter second season through September and October. The south stays entirely functional; it is the unpaved north that changes character."],
-  ["What I would pick", "The second week of January, for the festival and the dry roads together – knowing that Ouidah will be full and that accommodation will need to be settled a long way ahead. If you want the same country quietly, late November does everything except the festival."],
+  ["What I would pick", "The days leading up to the second Friday of January, for the festival and the dry roads together – knowing that Ouidah will be full and that accommodation will need to be settled a long way ahead. If you want the same country quietly, late November does everything except the festival."],
 ];
 
 const HOW_LONG = [
@@ -164,14 +165,14 @@ const COSTS = [
 const TIPS = [
   ["Two days really is enough for the good part.", "This is unusual and worth saying plainly: the southern circuit – the lagoon, Ouidah, Cotonou – fits into two days without feeling rushed, because everything is within an hour or so of everything else. Benin is the country on this coast with the best ratio of remarkable things to driving hours, and it is why we added it at the end of a trip rather than at the start of one."],
   ["Ouidah is on the road, not a detour.", "It sits on the coast road between the Togo border and Cotonou, so if you are coming along the coast from Lomé you pass it on the way in rather than doubling back from the capital. We stopped there on the drive from Togo, before we had seen anything else in the country, which turned out to be the right order for reasons nobody plans for."],
-  ["Decide about the January festival on purpose.", "The Vodun holiday falls on 10 January and the expanded festival at Ouidah has run around it every year since 2024, pulling tens of thousands of people – including large delegations from Haiti, Brazil, Cuba and the United States – into a small town. It is either the reason to come or the fortnight to avoid, and both are good decisions. What is not a good decision is finding out about it after you have booked."],
+  ["Decide about the January festival on purpose.", "The Vodun holiday falls on the second Friday of January and the expanded festival at Ouidah has run around it every year since 2024, pulling tens of thousands of people – including large delegations from Haiti, Brazil, Cuba and the United States – into a small town. It is either the reason to come or the fortnight to avoid, and both are good decisions. What is not a good decision is finding out about it after you have booked."],
   ["Cotonou moves on motorbikes, and that is how you should see it.", "The way you cross this city is to stand at the edge of the road until a man on a scooter slows down, say where you are going and get on the back. It is the most efficient and least reassuring transport I have used, and it gave us more of the city in an hour than three days of driving through capitals had managed – because you are in the traffic rather than sealed off from it."],
 ];
 
 const FAQ = [
   ["Is Benin worth visiting?", "Yes, and of the countries we crossed on one long drive down this coast it was the one we were most glad we had added – which is telling, because it was not on the plan at all. We only went because the roads had held and we had days in hand. What it has, in a very small area, is a town of thirty-seven thousand people built on stilts over a lagoon to escape slave raiders; the old slave port at Ouidah with the memorial route running down to the door the ships loaded from; a temple of live pythons across the road from a basilica; and a capital that moves entirely on the back of motorbikes. The ratio of remarkable things to driving hours is the best on this coast."],
   ["How many days do you need in Benin?", "Two, for the southern circuit that is the reason to come: the lagoon at Ganvié, Ouidah, and Cotonou. That is what we had and it did not feel rushed, because everything is within about an hour of everything else. Four or five days would let you add the royal towns inland – Abomey, whose Royal Palaces are UNESCO-listed, and Porto-Novo, the official capital – though we reached neither, so that is the map's recommendation rather than ours. A week or more is what the north needs, and the north carries security warnings the coast does not."],
-  ["When is the voodoo festival in Benin, and can you attend?", "10 January is the national Vodun holiday, and it has been marked in Ouidah for decades. Since 2024 the government has built an expanded multi-day festival around it – Vodun Days – which in 2026 ran from 8 to 10 January and has drawn tens of thousands of visitors, including large delegations from Haiti, Brazil, Cuba and the United States. It is public, it is meant to be attended, and it is centred on Ouidah rather than the capital. We should be straight that we did not see it: we were in Benin at the beginning of February, about three and a half weeks after the first edition, and we missed it entirely. If the festival is why you are coming, build the trip around the second week of January and book a long way ahead – it is a town of forty thousand absorbing a crowd many times that."],
+  ["When is the voodoo festival in Benin, and can you attend?", "The national Vodun holiday is the second Friday of January, and the Thursday before it is a public holiday too. It used to be fixed on 10 January, and plenty of pages still say so, but a law passed in 2024 moved it. In 2027 the holiday is Friday 8 January and Vodun Days, the expanded festival the government has built around it at Ouidah since 2024, runs from 2 to 9 January; in 2028 the holiday is Friday 14 January. The festival has drawn tens of thousands of visitors, including large delegations from Haiti, Brazil, Cuba and the United States. It is public, it is meant to be attended, and it is centred on Ouidah rather than the capital. We should be straight that we did not see it: we were in Benin at the beginning of February, about three and a half weeks after the first edition, and we missed it entirely. If the festival is why you are coming, build the trip around the days leading up to that Friday, check the programme for your year, and book a long way ahead – it is a town of forty thousand absorbing a crowd many times that."],
   ["What is Ganvié, and is it worth the trip?", "It is a town of around thirty-seven thousand people built on stilts over Lake Nokoué, north of Cotonou – the largest lake village in Africa, and the thing most people mean when they say the Venice of Africa. It is worth the trip, and the reason it exists is the reason it stays with you: generations ago people moved out onto the water to escape raiders supplying the Atlantic slave trade, who by custom would not follow them onto it, and the refuge became permanent. It is not a preserved site. There is a floating market where boats raft up to trade, a school, churches, a mosque, and children who paddle themselves to class alone from about the age of six. You see it from a boat, because there is no other way to see it."],
   ["Is Benin safe to visit?", "Check your own government's current advice and let it outrank this page, but the southern part of the country – which is where essentially all visitors go – has generally been rated at the middle of the caution scale, Level 2 in US terms at the time of our trip. The important qualification is geographic: the far north, near the Burkina Faso and Niger borders, carries much stronger warnings because of the jihadist insurgency spilling south across the Sahel, and that includes the approaches to Pendjari. The coastal strip is a different proposition. Our own two days involved nothing more alarming than the traffic, which is genuinely the main risk here."],
   ["When is the best time to visit Benin?", "November to February, the dry season, with the harmattan haze as the trade-off from December into February. Early January is the single best window if you want the Vodun festival, and the single worst if you want Ouidah quiet. The main rains fall from roughly May into July, with a drier gap in August and a shorter wet season in September and October; the south keeps working throughout, and it is the unpaved north where the season decides what is possible. We came at the start of February and the conditions were ideal – and three and a half weeks too late for the festival."],
@@ -337,7 +338,7 @@ export default async function BeninDestinationPage() {
               <p className="text-[15px] leading-relaxed text-slate-700">
                 Vodun is not a sideshow here, which is the thing most coverage
                 gets wrong. It is a recognised religion with a national public
-                holiday on 10 January, millions of practitioners, and a
+                holiday every January, millions of practitioners, and a
                 relationship with Beninese Christianity that is a great deal
                 more comfortable than outsiders expect – the python temple and
                 the basilica face each other across an ordinary street and both
@@ -359,8 +360,8 @@ export default async function BeninDestinationPage() {
               <SectionHeading>When to go</SectionHeading>
               <p className="text-[15px] leading-relaxed text-slate-700">
                 Unusually, the season here is a secondary question. The primary
-                one is whether you want to be in Ouidah in the second week of
-                January, and there is a good case either way.
+                one is whether you want to be in Ouidah for the days leading up
+                to the second Friday of January, and there is a good case either way.
               </p>
               <div className="overflow-hidden rounded-2xl border border-brand-line bg-white">
                 <div className="divide-y divide-slate-100">
@@ -527,8 +528,8 @@ export default async function BeninDestinationPage() {
                 festival, when a town of forty thousand absorbs a crowd many
                 times its size and everything within reach of Ouidah prices
                 accordingly. Either commit to it early or come at a different
-                time of year – the worst outcome is arriving in the second week
-                of January without having meant to.
+                time of year – the worst outcome is arriving in festival week
+                without having meant to.
               </p>
             </section>
 
