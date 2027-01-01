@@ -49,6 +49,15 @@ export const metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [DEFAULT_OG],
   },
+  // Pinterest "claim your website" proof (founder 2027-01-01): Pinterest reads
+  // <meta name="p:domain_verify"> off the homepage once to tie pins that link
+  // to testedroutes.com to the TestedRoutes profile and unlock their
+  // analytics. It keeps re-checking, so removing this un-claims the site.
+  // The value is a public ownership token, not a secret. Unlike `alternates`
+  // above, inheriting this on every page is harmless.
+  verification: {
+    other: { "p:domain_verify": "46bb0e884a689fee2af5fee37deda152" },
+  },
 };
 
 export default async function SiteLayout({ children }) {
