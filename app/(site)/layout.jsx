@@ -5,6 +5,7 @@ import PostHogProvider from "../_components/PostHogProvider";
 import { getRequestCurrency } from "../_lib/currency";
 import { fetchGuideNavEntries, fetchInspireNavEntries } from "../_lib/sanityStory";
 import { LOCALES, getDict } from "../_lib/i18n";
+import { DEFAULT_OG, DEFAULT_OG_WIDTH, DEFAULT_OG_HEIGHT } from "../_lib/ogImage";
 
 // Header + tab bar are client components that resolve their locale from the
 // pathname, so they need nav labels for every locale — but importing the
@@ -14,7 +15,6 @@ const NAV_DICTS = Object.fromEntries(LOCALES.map((l) => [l, getDict(l).nav]));
 
 
 const SITE_URL = "https://testedroutes.com";
-const DEFAULT_OG = "/images/og-default.jpg";
 const DEFAULT_DESCRIPTION =
   "Premium travel guides built from 15 years of independent travel across 140 countries – every route personally tested by Paulius Pikelis.";
 
@@ -37,8 +37,8 @@ export const metadata = {
     images: [
       {
         url: DEFAULT_OG,
-        width: 1200,
-        height: 630,
+        width: DEFAULT_OG_WIDTH,
+        height: DEFAULT_OG_HEIGHT,
         alt: "TestedRoutes",
       },
     ],

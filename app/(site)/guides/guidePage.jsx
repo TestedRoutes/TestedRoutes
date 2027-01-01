@@ -21,6 +21,7 @@ import StickyBuyBar from "../../_components/StickyBuyBar";
 import Byline from "../../_components/Byline";
 import ViewBeacon from "../../_components/ViewBeacon";
 import GuideSalesPage from "./guideSalesPage";
+import { DEFAULT_OG } from "../../_lib/ogImage";
 import { PrimaryStats, LocationSection, buildLocation } from "./GuideTripSections";
 
 /**
@@ -70,7 +71,7 @@ export async function buildGuideMetadata(lang, slug) {
     seo.meta_description ||
     guide.metadata?.hero?.subtitle ||
     `${t.metaDescPrefix} ${guide.title}.`;
-  const image = guide.image || "/images/og-default.jpg";
+  const image = guide.image || DEFAULT_OG;
   const canonical = localePath(lang, `/guides/${guide.slug}`);
   const languages = await guideLanguageAlternates(guide, lang, slug);
 
