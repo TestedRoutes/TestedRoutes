@@ -14,6 +14,7 @@ import { LOCALES, getDict, localePath } from "../../_lib/i18n";
 import { VISIBLE_DESTINATION_SLUGS } from "../../_lib/destinations";
 import GuideGallery from "../../_components/GuideGallery";
 import Byline from "../../_components/Byline";
+import { DEFAULT_OG } from "../../_lib/ogImage";
 
 export async function findStory(lang, slug) {
   const stories = await loadInspireStories(lang);
@@ -308,7 +309,7 @@ export async function buildStoryMetadata(lang, slug) {
   const title = `${seo.meta_title || story.title} · TestedRoutes`;
   const description =
     seo.meta_description || story.metadata?.hero?.subtitle || story.title;
-  const image = story.heroPhoto || "/images/og-default.jpg";
+  const image = story.heroPhoto || DEFAULT_OG;
   const canonical = localePath(lang, `/inspire/${story.slug}`);
   const languages = await storyLanguageAlternates(story, lang, slug);
 
